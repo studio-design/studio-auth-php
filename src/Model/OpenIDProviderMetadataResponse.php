@@ -83,6 +83,7 @@ class OpenIDProviderMetadataResponse implements ModelInterface, ArrayAccess, Jso
         'promptValuesSupported' => '\Studio\Auth\Model\Prompt[]',
         'authorizationResponseIssParameterSupported' => 'bool',
         'clientIdMetadataDocumentSupported' => 'bool',
+        'uiLocalesSupported' => 'string[]',
         'revocationEndpoint' => 'string',
         'introspectionEndpoint' => 'string',
         'endSessionEndpoint' => 'string'
@@ -116,6 +117,7 @@ class OpenIDProviderMetadataResponse implements ModelInterface, ArrayAccess, Jso
         'promptValuesSupported' => null,
         'authorizationResponseIssParameterSupported' => null,
         'clientIdMetadataDocumentSupported' => null,
+        'uiLocalesSupported' => null,
         'revocationEndpoint' => 'uri',
         'introspectionEndpoint' => 'uri',
         'endSessionEndpoint' => 'uri'
@@ -149,6 +151,7 @@ class OpenIDProviderMetadataResponse implements ModelInterface, ArrayAccess, Jso
         'promptValuesSupported' => false,
         'authorizationResponseIssParameterSupported' => false,
         'clientIdMetadataDocumentSupported' => false,
+        'uiLocalesSupported' => false,
         'revocationEndpoint' => false,
         'introspectionEndpoint' => false,
         'endSessionEndpoint' => false
@@ -262,6 +265,7 @@ class OpenIDProviderMetadataResponse implements ModelInterface, ArrayAccess, Jso
         'promptValuesSupported' => 'prompt_values_supported',
         'authorizationResponseIssParameterSupported' => 'authorization_response_iss_parameter_supported',
         'clientIdMetadataDocumentSupported' => 'client_id_metadata_document_supported',
+        'uiLocalesSupported' => 'ui_locales_supported',
         'revocationEndpoint' => 'revocation_endpoint',
         'introspectionEndpoint' => 'introspection_endpoint',
         'endSessionEndpoint' => 'end_session_endpoint'
@@ -295,6 +299,7 @@ class OpenIDProviderMetadataResponse implements ModelInterface, ArrayAccess, Jso
         'promptValuesSupported' => 'setPromptValuesSupported',
         'authorizationResponseIssParameterSupported' => 'setAuthorizationResponseIssParameterSupported',
         'clientIdMetadataDocumentSupported' => 'setClientIdMetadataDocumentSupported',
+        'uiLocalesSupported' => 'setUiLocalesSupported',
         'revocationEndpoint' => 'setRevocationEndpoint',
         'introspectionEndpoint' => 'setIntrospectionEndpoint',
         'endSessionEndpoint' => 'setEndSessionEndpoint'
@@ -328,6 +333,7 @@ class OpenIDProviderMetadataResponse implements ModelInterface, ArrayAccess, Jso
         'promptValuesSupported' => 'getPromptValuesSupported',
         'authorizationResponseIssParameterSupported' => 'getAuthorizationResponseIssParameterSupported',
         'clientIdMetadataDocumentSupported' => 'getClientIdMetadataDocumentSupported',
+        'uiLocalesSupported' => 'getUiLocalesSupported',
         'revocationEndpoint' => 'getRevocationEndpoint',
         'introspectionEndpoint' => 'getIntrospectionEndpoint',
         'endSessionEndpoint' => 'getEndSessionEndpoint'
@@ -412,6 +418,7 @@ class OpenIDProviderMetadataResponse implements ModelInterface, ArrayAccess, Jso
         $this->setIfExists('promptValuesSupported', $data ?? [], null);
         $this->setIfExists('authorizationResponseIssParameterSupported', $data ?? [], null);
         $this->setIfExists('clientIdMetadataDocumentSupported', $data ?? [], null);
+        $this->setIfExists('uiLocalesSupported', $data ?? [], null);
         $this->setIfExists('revocationEndpoint', $data ?? [], null);
         $this->setIfExists('introspectionEndpoint', $data ?? [], null);
         $this->setIfExists('endSessionEndpoint', $data ?? [], null);
@@ -1070,6 +1077,33 @@ class OpenIDProviderMetadataResponse implements ModelInterface, ArrayAccess, Jso
             throw new InvalidArgumentException('non-nullable clientIdMetadataDocumentSupported cannot be null');
         }
         $this->container['clientIdMetadataDocumentSupported'] = $clientIdMetadataDocumentSupported;
+
+        return $this;
+    }
+
+    /**
+     * Gets uiLocalesSupported
+     *
+     * @return string[]|null
+     */
+    public function getUiLocalesSupported(): ?array
+    {
+        return $this->container['uiLocalesSupported'];
+    }
+
+    /**
+     * Sets uiLocalesSupported
+     *
+     * @param string[]|null $uiLocalesSupported 画面の表示に対応する言語の BCP47 言語タグのリスト (OIDC Discovery 1.0 Section 3、RFC 8414 Section 2)。`ui_locales` はこの言語と主タグで照合されます。
+     *
+     * @return $this
+     */
+    public function setUiLocalesSupported(?array $uiLocalesSupported): static
+    {
+        if (is_null($uiLocalesSupported)) {
+            throw new InvalidArgumentException('non-nullable uiLocalesSupported cannot be null');
+        }
+        $this->container['uiLocalesSupported'] = $uiLocalesSupported;
 
         return $this;
     }
