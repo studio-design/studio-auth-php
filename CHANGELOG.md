@@ -1,5 +1,13 @@
 # studio-design/studio-auth-php
 
+## [0.8.5](https://github.com/studio-design/studio-auth/compare/sdk-v0.8.4...sdk-v0.8.5) (2026-11-22)
+
+
+### Features
+
+* **oauth:** ui_locales で画面の言語を指定できるようにする ([d187ef0](https://github.com/studio-design/studio-auth/commit/d187ef0e2395fc01de971705269664d01f8a5758))
+* **sdk:** accept ui_locales on authorize and advertise ui_locales_supported ([55f0d20](https://github.com/studio-design/studio-auth/commit/55f0d204580901e329149368005fdb6ad5d83598))
+
 ## [0.8.4](https://github.com/studio-design/studio-auth/compare/sdk-v0.8.3...sdk-v0.8.4) (2026-11-17)
 
 
