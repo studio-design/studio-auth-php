@@ -76,6 +76,7 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         'idpApplicationId' => 'string',
         'resourceIndicator' => 'string',
         'clientIdMetadataUrl' => 'string',
+        'loginStartUri' => 'string',
         'isActive' => 'bool',
         'createdAt' => '\DateTime',
         'updatedAt' => '\DateTime'
@@ -102,6 +103,7 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         'idpApplicationId' => null,
         'resourceIndicator' => null,
         'clientIdMetadataUrl' => 'uri',
+        'loginStartUri' => 'uri',
         'isActive' => null,
         'createdAt' => 'date-time',
         'updatedAt' => 'date-time'
@@ -128,6 +130,7 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         'idpApplicationId' => true,
         'resourceIndicator' => true,
         'clientIdMetadataUrl' => true,
+        'loginStartUri' => true,
         'isActive' => false,
         'createdAt' => false,
         'updatedAt' => false
@@ -234,6 +237,7 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         'idpApplicationId' => 'idp_application_id',
         'resourceIndicator' => 'resource_indicator',
         'clientIdMetadataUrl' => 'client_id_metadata_url',
+        'loginStartUri' => 'login_start_uri',
         'isActive' => 'is_active',
         'createdAt' => 'created_at',
         'updatedAt' => 'updated_at'
@@ -260,6 +264,7 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         'idpApplicationId' => 'setIdpApplicationId',
         'resourceIndicator' => 'setResourceIndicator',
         'clientIdMetadataUrl' => 'setClientIdMetadataUrl',
+        'loginStartUri' => 'setLoginStartUri',
         'isActive' => 'setIsActive',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt'
@@ -286,6 +291,7 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         'idpApplicationId' => 'getIdpApplicationId',
         'resourceIndicator' => 'getResourceIndicator',
         'clientIdMetadataUrl' => 'getClientIdMetadataUrl',
+        'loginStartUri' => 'getLoginStartUri',
         'isActive' => 'getIsActive',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt'
@@ -363,6 +369,7 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         $this->setIfExists('idpApplicationId', $data ?? [], null);
         $this->setIfExists('resourceIndicator', $data ?? [], null);
         $this->setIfExists('clientIdMetadataUrl', $data ?? [], null);
+        $this->setIfExists('loginStartUri', $data ?? [], null);
         $this->setIfExists('isActive', $data ?? [], null);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
@@ -451,6 +458,13 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         }
         if (!is_null($this->container['clientIdMetadataUrl']) && (mb_strlen($this->container['clientIdMetadataUrl'], 'UTF-8') > 512)) {
             $invalidProperties[] = "invalid value for 'clientIdMetadataUrl', the character length must be smaller than or equal to 512.";
+        }
+
+        if ($this->container['loginStartUri'] === null && !$this->isNullableSetToNull('loginStartUri')) {
+            $invalidProperties[] = "'loginStartUri' is required";
+        }
+        if (!is_null($this->container['loginStartUri']) && (mb_strlen($this->container['loginStartUri'], 'UTF-8') > 512)) {
+            $invalidProperties[] = "invalid value for 'loginStartUri', the character length must be smaller than or equal to 512.";
         }
 
         if ($this->container['isActive'] === null) {
@@ -943,6 +957,44 @@ class AdminClientCreatedResponse implements ModelInterface, ArrayAccess, JsonSer
         }
 
         $this->container['clientIdMetadataUrl'] = $clientIdMetadataUrl;
+
+        return $this;
+    }
+
+    /**
+     * Gets loginStartUri
+     *
+     * @return string|null
+     */
+    public function getLoginStartUri(): ?string
+    {
+        return $this->container['loginStartUri'];
+    }
+
+    /**
+     * Sets loginStartUri
+     *
+     * @param string|null $loginStartUri このクライアントのアプリでログインを始めるページの URL。登録していないクライアントでは `null`。
+     *
+     * @return $this
+     */
+    public function setLoginStartUri(?string $loginStartUri): static
+    {
+        if (is_null($loginStartUri)) {
+            array_push($this->openAPINullablesSetToNull, 'loginStartUri');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('loginStartUri', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($loginStartUri) && (mb_strlen($loginStartUri, 'UTF-8') > 512)) {
+            throw new InvalidArgumentException('invalid length for $loginStartUri when calling AdminClientCreatedResponse., must be smaller than or equal to 512.');
+        }
+
+        $this->container['loginStartUri'] = $loginStartUri;
 
         return $this;
     }
