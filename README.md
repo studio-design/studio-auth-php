@@ -404,6 +404,7 @@ Class | Method | HTTP request | Description
 - TokenType
 - TokenTypeHint
 - UserinfoResponse
+- ValidationProblemDetails
 
 
 ## 認証方式
@@ -430,4 +431,4 @@ MIT License - [LICENSE](LICENSE) を参照してください。
 
 ---
 
-このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.8.5`）。
+このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.8.6-rc.137`）。
