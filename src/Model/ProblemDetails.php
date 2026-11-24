@@ -720,7 +720,7 @@ class ProblemDetails implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets errors
      *
-     * @param array<string,string[]>|null $errors バリデーション失敗時のみ付与される、フィールド名をキーとしたエラーメッセージ配列のマップ。 機械可読な用途には `invalid_params` を使用してください。
+     * @param array<string,string[]>|null $errors フィールド名をキーとした、バリデーションエラーメッセージ配列のマップ。 機械可読な用途には `invalid_params` を使用してください。
      *
      * @return $this
      */
@@ -747,7 +747,7 @@ class ProblemDetails implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets invalidParams
      *
-     * @param \Studio\Auth\Model\InvalidParam[]|null $invalidParams バリデーション失敗時のみ付与される、失敗したパラメータの一覧。
+     * @param \Studio\Auth\Model\InvalidParam[]|null $invalidParams バリデーションに失敗したパラメータの一覧。
      *
      * @return $this
      */
