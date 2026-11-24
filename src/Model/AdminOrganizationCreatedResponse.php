@@ -65,6 +65,7 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
         'name' => 'string',
         'displayName' => 'string',
         'isActive' => 'bool',
+        'isSsoEnforced' => 'bool',
         'createdAt' => '\DateTime',
         'updatedAt' => '\DateTime'
     ];
@@ -79,6 +80,7 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
         'name' => null,
         'displayName' => null,
         'isActive' => null,
+        'isSsoEnforced' => null,
         'createdAt' => 'date-time',
         'updatedAt' => 'date-time'
     ];
@@ -93,6 +95,7 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
         'name' => false,
         'displayName' => true,
         'isActive' => false,
+        'isSsoEnforced' => false,
         'createdAt' => false,
         'updatedAt' => false
     ];
@@ -187,6 +190,7 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
         'name' => 'name',
         'displayName' => 'display_name',
         'isActive' => 'is_active',
+        'isSsoEnforced' => 'is_sso_enforced',
         'createdAt' => 'created_at',
         'updatedAt' => 'updated_at'
     ];
@@ -201,6 +205,7 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
         'name' => 'setName',
         'displayName' => 'setDisplayName',
         'isActive' => 'setIsActive',
+        'isSsoEnforced' => 'setIsSsoEnforced',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt'
     ];
@@ -215,6 +220,7 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
         'name' => 'getName',
         'displayName' => 'getDisplayName',
         'isActive' => 'getIsActive',
+        'isSsoEnforced' => 'getIsSsoEnforced',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt'
     ];
@@ -280,6 +286,7 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('displayName', $data ?? [], null);
         $this->setIfExists('isActive', $data ?? [], null);
+        $this->setIfExists('isSsoEnforced', $data ?? [], null);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
     }
@@ -317,8 +324,14 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
         }
+        if ($this->container['displayName'] === null && !$this->isNullableSetToNull('displayName')) {
+            $invalidProperties[] = "'displayName' is required";
+        }
         if ($this->container['isActive'] === null) {
             $invalidProperties[] = "'isActive' can't be null";
+        }
+        if ($this->container['isSsoEnforced'] === null) {
+            $invalidProperties[] = "'isSsoEnforced' can't be null";
         }
         if ($this->container['createdAt'] === null) {
             $invalidProperties[] = "'createdAt' can't be null";
@@ -452,6 +465,33 @@ class AdminOrganizationCreatedResponse implements ModelInterface, ArrayAccess, J
             throw new InvalidArgumentException('non-nullable isActive cannot be null');
         }
         $this->container['isActive'] = $isActive;
+
+        return $this;
+    }
+
+    /**
+     * Gets isSsoEnforced
+     *
+     * @return bool
+     */
+    public function getIsSsoEnforced(): bool
+    {
+        return $this->container['isSsoEnforced'];
+    }
+
+    /**
+     * Sets isSsoEnforced
+     *
+     * @param bool $isSsoEnforced SSOログインを強制するかどうか。 `true` の場合、この組織のドメインに属するユーザーはSSO認証のみが許可されます。
+     *
+     * @return $this
+     */
+    public function setIsSsoEnforced(bool $isSsoEnforced): static
+    {
+        if (is_null($isSsoEnforced)) {
+            throw new InvalidArgumentException('non-nullable isSsoEnforced cannot be null');
+        }
+        $this->container['isSsoEnforced'] = $isSsoEnforced;
 
         return $this;
     }
