@@ -64,7 +64,8 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'sub' => 'string',
         'name' => 'string',
         'email' => 'string',
-        'emailVerified' => 'bool'
+        'emailVerified' => 'bool',
+        'orgId' => 'string'
     ];
 
     /**
@@ -76,7 +77,8 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'sub' => null,
         'name' => null,
         'email' => 'email',
-        'emailVerified' => null
+        'emailVerified' => null,
+        'orgId' => 'uuid'
     ];
 
     /**
@@ -88,7 +90,8 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'sub' => false,
         'name' => false,
         'email' => false,
-        'emailVerified' => false
+        'emailVerified' => false,
+        'orgId' => true
     ];
 
     /**
@@ -180,7 +183,8 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'sub' => 'sub',
         'name' => 'name',
         'email' => 'email',
-        'emailVerified' => 'email_verified'
+        'emailVerified' => 'email_verified',
+        'orgId' => 'org_id'
     ];
 
     /**
@@ -192,7 +196,8 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'sub' => 'setSub',
         'name' => 'setName',
         'email' => 'setEmail',
-        'emailVerified' => 'setEmailVerified'
+        'emailVerified' => 'setEmailVerified',
+        'orgId' => 'setOrgId'
     ];
 
     /**
@@ -204,7 +209,8 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
         'sub' => 'getSub',
         'name' => 'getName',
         'email' => 'getEmail',
-        'emailVerified' => 'getEmailVerified'
+        'emailVerified' => 'getEmailVerified',
+        'orgId' => 'getOrgId'
     ];
 
     /**
@@ -268,6 +274,7 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('emailVerified', $data ?? [], null);
+        $this->setIfExists('orgId', $data ?? [], null);
     }
 
     /**
@@ -299,6 +306,9 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
 
         if ($this->container['sub'] === null) {
             $invalidProperties[] = "'sub' can't be null";
+        }
+        if ($this->container['orgId'] === null && !$this->isNullableSetToNull('orgId')) {
+            $invalidProperties[] = "'orgId' is required";
         }
         return $invalidProperties;
     }
@@ -419,6 +429,40 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable emailVerified cannot be null');
         }
         $this->container['emailVerified'] = $emailVerified;
+
+        return $this;
+    }
+
+    /**
+     * Gets orgId
+     *
+     * @return string|null
+     */
+    public function getOrgId(): ?string
+    {
+        return $this->container['orgId'];
+    }
+
+    /**
+     * Sets orgId
+     *
+     * @param string|null $orgId アクセストークンに紐づく組織識別子（UUID形式）。 スコープによらず常に返却され、組織コンテキストを持たないトークンでは `null`。
+     *
+     * @return $this
+     */
+    public function setOrgId(?string $orgId): static
+    {
+        if (is_null($orgId)) {
+            array_push($this->openAPINullablesSetToNull, 'orgId');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('orgId', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['orgId'] = $orgId;
 
         return $this;
     }

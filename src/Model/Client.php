@@ -75,6 +75,7 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         'idpApplicationId' => 'string',
         'resourceIndicator' => 'string',
         'clientIdMetadataUrl' => 'string',
+        'loginStartUri' => 'string',
         'isActive' => 'bool',
         'createdAt' => '\DateTime',
         'updatedAt' => '\DateTime'
@@ -100,6 +101,7 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         'idpApplicationId' => null,
         'resourceIndicator' => null,
         'clientIdMetadataUrl' => 'uri',
+        'loginStartUri' => 'uri',
         'isActive' => null,
         'createdAt' => 'date-time',
         'updatedAt' => 'date-time'
@@ -125,6 +127,7 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         'idpApplicationId' => true,
         'resourceIndicator' => true,
         'clientIdMetadataUrl' => true,
+        'loginStartUri' => true,
         'isActive' => false,
         'createdAt' => false,
         'updatedAt' => false
@@ -230,6 +233,7 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         'idpApplicationId' => 'idp_application_id',
         'resourceIndicator' => 'resource_indicator',
         'clientIdMetadataUrl' => 'client_id_metadata_url',
+        'loginStartUri' => 'login_start_uri',
         'isActive' => 'is_active',
         'createdAt' => 'created_at',
         'updatedAt' => 'updated_at'
@@ -255,6 +259,7 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         'idpApplicationId' => 'setIdpApplicationId',
         'resourceIndicator' => 'setResourceIndicator',
         'clientIdMetadataUrl' => 'setClientIdMetadataUrl',
+        'loginStartUri' => 'setLoginStartUri',
         'isActive' => 'setIsActive',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt'
@@ -280,6 +285,7 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         'idpApplicationId' => 'getIdpApplicationId',
         'resourceIndicator' => 'getResourceIndicator',
         'clientIdMetadataUrl' => 'getClientIdMetadataUrl',
+        'loginStartUri' => 'getLoginStartUri',
         'isActive' => 'getIsActive',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt'
@@ -356,6 +362,7 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('idpApplicationId', $data ?? [], null);
         $this->setIfExists('resourceIndicator', $data ?? [], null);
         $this->setIfExists('clientIdMetadataUrl', $data ?? [], null);
+        $this->setIfExists('loginStartUri', $data ?? [], null);
         $this->setIfExists('isActive', $data ?? [], true);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
@@ -414,6 +421,9 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
             $invalidProperties[] = "invalid value for 'clientName', the character length must be bigger than or equal to 1.";
         }
 
+        if ($this->container['description'] === null && !$this->isNullableSetToNull('description')) {
+            $invalidProperties[] = "'description' is required";
+        }
         if (!is_null($this->container['description']) && (mb_strlen($this->container['description'], 'UTF-8') > 1000)) {
             $invalidProperties[] = "invalid value for 'description', the character length must be smaller than or equal to 1000.";
         }
@@ -473,6 +483,13 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         }
         if (!is_null($this->container['clientIdMetadataUrl']) && (mb_strlen($this->container['clientIdMetadataUrl'], 'UTF-8') > 512)) {
             $invalidProperties[] = "invalid value for 'clientIdMetadataUrl', the character length must be smaller than or equal to 512.";
+        }
+
+        if ($this->container['loginStartUri'] === null && !$this->isNullableSetToNull('loginStartUri')) {
+            $invalidProperties[] = "'loginStartUri' is required";
+        }
+        if (!is_null($this->container['loginStartUri']) && (mb_strlen($this->container['loginStartUri'], 'UTF-8') > 512)) {
+            $invalidProperties[] = "invalid value for 'loginStartUri', the character length must be smaller than or equal to 512.";
         }
 
         if ($this->container['isActive'] === null) {
@@ -962,6 +979,44 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
         $this->container['clientIdMetadataUrl'] = $clientIdMetadataUrl;
+
+        return $this;
+    }
+
+    /**
+     * Gets loginStartUri
+     *
+     * @return string|null
+     */
+    public function getLoginStartUri(): ?string
+    {
+        return $this->container['loginStartUri'];
+    }
+
+    /**
+     * Sets loginStartUri
+     *
+     * @param string|null $loginStartUri このクライアントのアプリでログインを始めるページの URL。登録していないクライアントでは `null`。 OpenID Connect の `initiate_login_uri` ではなく、アプリの通常のページを指します。
+     *
+     * @return $this
+     */
+    public function setLoginStartUri(?string $loginStartUri): static
+    {
+        if (is_null($loginStartUri)) {
+            array_push($this->openAPINullablesSetToNull, 'loginStartUri');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('loginStartUri', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($loginStartUri) && (mb_strlen($loginStartUri, 'UTF-8') > 512)) {
+            throw new InvalidArgumentException('invalid length for $loginStartUri when calling Client., must be smaller than or equal to 512.');
+        }
+
+        $this->container['loginStartUri'] = $loginStartUri;
 
         return $this;
     }
