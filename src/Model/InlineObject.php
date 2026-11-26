@@ -307,6 +307,9 @@ class InlineObject implements ModelInterface, ArrayAccess, JsonSerializable
             );
         }
 
+        if ($this->container['errorDescription'] === null) {
+            $invalidProperties[] = "'errorDescription' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -362,9 +365,9 @@ class InlineObject implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets errorDescription
      *
-     * @return string|null
+     * @return string
      */
-    public function getErrorDescription(): ?string
+    public function getErrorDescription(): string
     {
         return $this->container['errorDescription'];
     }
@@ -372,11 +375,11 @@ class InlineObject implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets errorDescription
      *
-     * @param string|null $errorDescription エラーの詳細な説明。
+     * @param string $errorDescription エラーの詳細な説明。
      *
      * @return $this
      */
-    public function setErrorDescription(?string $errorDescription): static
+    public function setErrorDescription(string $errorDescription): static
     {
         if (is_null($errorDescription)) {
             throw new InvalidArgumentException('non-nullable errorDescription cannot be null');
