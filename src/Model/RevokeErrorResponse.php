@@ -293,6 +293,9 @@ class RevokeErrorResponse implements ModelInterface, ArrayAccess, JsonSerializab
         if ($this->container['error'] === null) {
             $invalidProperties[] = "'error' can't be null";
         }
+        if ($this->container['errorDescription'] === null) {
+            $invalidProperties[] = "'errorDescription' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -338,9 +341,9 @@ class RevokeErrorResponse implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets errorDescription
      *
-     * @return string|null
+     * @return string
      */
-    public function getErrorDescription(): ?string
+    public function getErrorDescription(): string
     {
         return $this->container['errorDescription'];
     }
@@ -348,11 +351,11 @@ class RevokeErrorResponse implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets errorDescription
      *
-     * @param string|null $errorDescription 人間が読める形式のエラー説明（ASCII 文字のみ）。 クライアント開発者がエラーを理解するための追加情報を提供します。 エンドユーザーに直接表示することは意図されていません。
+     * @param string $errorDescription 人間が読める形式のエラー説明（ASCII 文字のみ）。 クライアント開発者がエラーを理解するための追加情報を提供します。 エンドユーザーに直接表示することは意図されていません。
      *
      * @return $this
      */
-    public function setErrorDescription(?string $errorDescription): static
+    public function setErrorDescription(string $errorDescription): static
     {
         if (is_null($errorDescription)) {
             throw new InvalidArgumentException('non-nullable errorDescription cannot be null');

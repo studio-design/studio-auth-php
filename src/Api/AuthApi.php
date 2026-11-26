@@ -3556,7 +3556,7 @@ class AuthApi
         $multipart = $formDataProcessor->has_file;
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/problem+json', 'application/json', ],
+            ['application/json', 'application/problem+json', ],
             $contentType,
             $multipart
         );
