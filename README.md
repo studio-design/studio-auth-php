@@ -275,6 +275,21 @@ try {
 }
 ```
 
+Problem Details の getter は、本文に無いメンバーでは `null` を返します（`type` だけは RFC 9457 §3.1.1 の既定値 `about:blank`）。本サービスは `type` / `title` / `status` / `detail` / `trace_id` / `service_tag` / `occurred_at` を常に返しますが、RFC 9457 はどのメンバーも任意としているため、SDK は欠落を許容して読みます。
+
+エンドポイント固有の拡張メンバーは、`getProblemAs()` に問題タイプごとのモデルを渡して読みます。本文に無い拡張メンバーは `null`、モデルに無いメンバーは無視されます。1 つのステータスが複数の問題タイプを返すエンドポイントでは、先に `getType()` を比べてください。
+
+```php
+use Studio\Auth\Exception\ConflictException;
+use Studio\Auth\Model\InvitationConflictProblemDetails;
+
+try {
+    $organizationApi->sendInvitation($organizationId, $request);
+} catch (ConflictException $e) {
+    $reason = $e->getProblemAs(InvitationConflictProblemDetails::class)?->getReason();
+}
+```
+
 ## API エンドポイント一覧
 
 Class | Method | HTTP request | Description
@@ -340,12 +355,15 @@ Class | Method | HTTP request | Description
 - AdminPortalIntent
 - AdminPortalSessionCreateRequest
 - AdminPortalSessionCreatedResponse
+- AdminPortalSessionForbiddenProblemDetails
 - CheckSsoEnforcementResponse
 - Client
 - ClientAssertionSigningAlg
 - ClientJwkSet
+- ClientNotFoundProblemDetails
 - ClientPublicJwk
 - ClientType
+- ClientUnprocessableProblemDetails
 - CodeChallengeMethod
 - DomainVerificationStatus
 - EcJsonWebKey
@@ -354,11 +372,15 @@ Class | Method | HTTP request | Description
 - IdpAuthorizeErrorCode
 - InlineObject
 - InlineObject1
+- InternalErrorProblemDetails
 - IntrospectErrorCode
 - IntrospectErrorResponse
 - IntrospectResponse
 - IntrospectResponseAud
 - InvalidParam
+- InvitationConflictProblemDetails
+- InvitationNotFoundProblemDetails
+- InvitationNotRevocableProblemDetails
 - JsonWebKey
 - JwkKeyType
 - JwkKeyUse
@@ -368,6 +390,8 @@ Class | Method | HTTP request | Description
 - MemberRoleCounts
 - MyOrganization
 - OauthAuthorizeErrorCode
+- OauthAuthorizeProblemDetails
+- OauthScopeViolation
 - OidcAuthorizeErrorCode
 - OpenIDProviderMetadataResponse
 - Organization
@@ -378,21 +402,27 @@ Class | Method | HTTP request | Description
 - OrganizationMemberDetail
 - OrganizationMemberDomainType
 - OrganizationMemberListResponse
+- OrganizationMemberProblemDetails
 - OrganizationMemberSortBy
 - OrganizationMemberUpdateRequest
 - OrganizationMemberUser
+- OrganizationNameConflictProblemDetails
+- OrganizationProblemDetails
 - OrganizationRole
 - OrganizationUpdateRequest
 - PaginationMeta
 - ProblemDetails
-- Prompt
+- PromptValue
+- RateLimitProblemDetails
 - ResponseType
 - RevokeErrorCode
 - RevokeErrorResponse
 - RsaJsonWebKey
 - ScopeValue
 - ScreenHint
+- SelfRoleChangeProblemDetails
 - ServiceInfoResponse
+- ServiceUnavailableProblemDetails
 - SortOrder
 - SsoConnectionStatus
 - SsoEnforcementErrorResponse
@@ -404,6 +434,7 @@ Class | Method | HTTP request | Description
 - TokenType
 - TokenTypeHint
 - UserinfoResponse
+- ValidationProblemDetails
 
 
 ## 認証方式
@@ -430,4 +461,4 @@ MIT License - [LICENSE](LICENSE) を参照してください。
 
 ---
 
-このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.8.5`）。
+このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.8.6-rc.158`）。
