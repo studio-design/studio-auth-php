@@ -1,5 +1,12 @@
 # studio-design/studio-auth-php
 
+## [0.9.1](https://github.com/studio-design/studio-auth/compare/sdk-v0.9.0...sdk-v0.9.1) (2026-12-03)
+
+
+### Features
+
+* **sdk:** add the admin endpoint that updates an organization's authentication policy ([874752d](https://github.com/studio-design/studio-auth/commit/874752d4fab37533f58b1d35d8a8f5a6c168f0c3))
+
 ## [0.9.0](https://github.com/studio-design/studio-auth/compare/sdk-v0.8.5...sdk-v0.9.0) (2026-12-03)
 
 
