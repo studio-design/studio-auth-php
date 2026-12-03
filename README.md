@@ -312,6 +312,7 @@ Class | Method | HTTP request | Description
 *AdminApi* | **revokeOrganizationInvitation** | **DELETE** /admin/organizations/{organization_id}/invitations/{invitation_id} | 招待取消
 *AdminApi* | **updateClient** | **PATCH** /admin/clients/{client_id} | クライアント更新
 *AdminApi* | **updateOrganization** | **PATCH** /admin/organizations/{organization_id} | 組織更新
+*AdminApi* | **updateOrganizationAuthenticationPolicy** | **PATCH** /admin/organizations/{organization_id}/authentication-policy | 組織の認証ポリシー更新
 *AdminApi* | **updateOrganizationMemberRole** | **PATCH** /admin/organizations/{organization_id}/members/{member_id} | メンバーロール変更
 *AuthApi* | **endSession** | **GET** /oauth/logout | ログアウトエンドポイント
 *AuthApi* | **endSessionPost** | **POST** /oauth/logout | ログアウトエンドポイント (POST)
@@ -344,6 +345,7 @@ Class | Method | HTTP request | Description
 - AdminClientCreatedResponse
 - AdminClientListResponse
 - AdminClientUpdateRequest
+- AdminOrganizationAuthenticationPolicyUpdateRequest
 - AdminOrganizationCreateRequest
 - AdminOrganizationCreatedResponse
 - AdminOrganizationInvitationCreateRequest
@@ -463,4 +465,4 @@ MIT License - [LICENSE](LICENSE) を参照してください。
 
 ---
 
-このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.9.0`）。
+このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.9.1`）。
