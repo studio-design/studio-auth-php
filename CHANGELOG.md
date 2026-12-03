@@ -1,5 +1,56 @@
 # studio-design/studio-auth-php
 
+## [0.9.0](https://github.com/studio-design/studio-auth/compare/sdk-v0.8.5...sdk-v0.9.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** ProblemDetails getters other than getType() now return nullable types.
+* **sdk:** the prompt parameter of the authorize request is a string instead of the generated Prompt enum. Pass "login" or "none" where the enum case was passed. prompt_values_supported is a list of strings, so clients must ignore values they do not know.
+* **sdk:** in the TypeScript SDK the 500 and 503 error types of every operation narrow from ProblemDetails to InternalErrorProblemDetails and ServiceUnavailableProblemDetails, so a plain ProblemDetails value no longer type-checks there. The PHP SDK gains two models; getProblem() still returns ProblemDetails.
+* **sdk:** ProblemDetails no longer has instance. The PHP SDK loses getInstance() / setInstance() and the TS SDK loses the instance member. Use trace_id to correlate an error with logs and support.
+* **sdk:** /oauth/token now answers a rejected request with application/json ({"error","error_description"}, RFC 6749 section 5.2) instead of application/problem+json. type, title, errors and invalid_params are no longer returned for these 400s, and ApiException::getProblem() returns null for them; read the error code from getResponseBody(). A request without any client credential is now 401 invalid_client instead of 400, and a request whose only invalid parameter is scope is 400 invalid_scope.
+* **sdk:** /oauth/revoke and /oauth/introspect now answer a rejected request with application/json {"error": "invalid_request", "error_description": ...} (RFC 6749 section 5.2) instead of application/problem+json. type, title, errors and invalid_params are no longer returned for these 400s, and ApiException::getProblem() returns null for them; read the error code from getResponseBody(). A Basic header with an empty secret or an invalid client_id is now 401 invalid_client instead of 400.
+* **sdk:** the TS type of these fields is no longer optional, and the PHP getter getDomainType() returns a non-nullable OrganizationMemberDomainType.
+* **sdk:** error_description on TokenErrorResponse, IntrospectErrorResponse, RevokeErrorResponse and the UserInfo 401/403 bodies is no longer optional in the TS types, and the PHP getters getErrorDescription() return a non-nullable string.
+* **sdk:** the TS types of these fields are no longer optional, and the PHP getters of the newly required non-null fields (discovery members, is_sso_enforced) return non-nullable types.
+* **sdk:** in the TypeScript SDK the 422 error type of authorize and every 429 error type gain required members (state, client_redirect_uri, retry_after_seconds, burst_limit), so a value typed as the base ProblemDetails is no longer assignable to them.
+* **sdk:** in the TypeScript SDK the error types of these responses gain required members (for example organization_id), so a value typed as the base ProblemDetails is no longer assignable to them.
+* **sdk:** in the TypeScript SDK the 400 error type of these operations becomes ValidationProblemDetails with errors and invalid_params required, so a value typed as the base ProblemDetails is no longer assignable to it.
+
+### Features
+
+* **sdk:** accept prompt as a space-delimited list ([7767c33](https://github.com/studio-design/studio-auth/commit/7767c33a0ae1a72d0667b1b747b0d7b132f0b513))
+* **sdk:** accept prompt=consent while MCP clients are enabled ([5e9ab45](https://github.com/studio-design/studio-auth/commit/5e9ab45c1d7ecd23dde41c5157db24824991d8cf))
+* **sdk:** declare 429 on the sso-enforcement check endpoint ([704f206](https://github.com/studio-design/studio-auth/commit/704f20689f58669981bd096ceeca6d5db439068b))
+* **sdk:** declare errors and invalid_params as required on validation 400s ([d0065d3](https://github.com/studio-design/studio-auth/commit/d0065d3cb6405efb2d2d85d49b7b5ba1545f37eb))
+* **sdk:** declare the extension members of 500 and 503 problems ([e52b492](https://github.com/studio-design/studio-auth/commit/e52b492bfac3b61b12a2fc28f9890c0117217fd4))
+* **sdk:** declare the extension members of authorize and rate limit problems ([b8f7c19](https://github.com/studio-design/studio-auth/commit/b8f7c19a19d8eda74d6e09c2c889b13c89590ecd))
+* **sdk:** declare the extension members of organization, member, invitation and client problems ([dd380d5](https://github.com/studio-design/studio-auth/commit/dd380d5ad9e3dbddbf2c632482f11478c130c7e3))
+* **sdk:** describe the admin endpoint that reads an organization's MFA requirement ([dfd31db](https://github.com/studio-design/studio-auth/commit/dfd31dba054140182e446a2ce1e5b56e1564b9be))
+* **sdk:** document error=studio_authorization_request_expired on the callback redirect ([f0fbd99](https://github.com/studio-design/studio-auth/commit/f0fbd99a6e80cfee81d677935171aa0a8defd2bb))
+* **sdk:** document unauthorized_client on the authorize redirect ([9083ec8](https://github.com/studio-design/studio-auth/commit/9083ec8e36be30120d502341a33d8cdb038cc7ac))
+* **sdk:** read Problem Details leniently and expose extension members in the PHP SDK ([8a2db16](https://github.com/studio-design/studio-auth/commit/8a2db16f0f4fc7010a8a984ad78f41f07807173a))
+* **sdk:** register a login start URI per client through the admin API ([fd7baa5](https://github.com/studio-design/studio-auth/commit/fd7baa5d9b3648cab37bcdcfde9f7a777f19d6ed))
+* クライアントごとにログイン開始 URL（login_start_uri）を admin API で登録できるようにする（[#2482](https://github.com/studio-design/studio-auth/issues/2482)） ([b2fb2c1](https://github.com/studio-design/studio-auth/commit/b2fb2c1278442679fdef0dbd67d4053838e85cd0))
+* 期限切れの認可リクエストへの callback を、許可したクライアントへエラーで返す（フラグ既定 OFF、[#2482](https://github.com/studio-design/studio-auth/issues/2482)） ([352e860](https://github.com/studio-design/studio-auth/commit/352e860fed6b407f5abc9df4062014a80e85a62a))
+
+
+### Bug Fixes
+
+* **deps:** update frontend minor/patch ([45c27a1](https://github.com/studio-design/studio-auth/commit/45c27a1eb70aa36934bd6b445213d96917b4d20f))
+* **deps:** update frontend minor/patch ([5879217](https://github.com/studio-design/studio-auth/commit/5879217a3fa6021ac57cea559a64dbc26d98ecf0))
+* resolve Biome lint findings in JS, TS and CSS ([62d00ec](https://github.com/studio-design/studio-auth/commit/62d00ec57c3d147a535cd46ec21d9f98851d7014)), closes [#2551](https://github.com/studio-design/studio-auth/issues/2551)
+* **sdk:** answer rejected revoke and introspect requests in the RFC 6749 format ([b8a096a](https://github.com/studio-design/studio-auth/commit/b8a096a620b58489178b3c17593cf9f188ce6e12))
+* **sdk:** answer rejected token requests in the RFC 6749 format ([c841ce9](https://github.com/studio-design/studio-auth/commit/c841ce9dab9802c4db00f95a49374732274da015))
+* **sdk:** declare always-returned success response fields as required ([a7da794](https://github.com/studio-design/studio-auth/commit/a7da794047d886848624372bd21e0e2d3edb8067))
+* **sdk:** ignore unknown token_type_hint values on revoke and introspect ([c3b6c69](https://github.com/studio-design/studio-auth/commit/c3b6c69c78dfc2baabfef116923e7f7d77ead391))
+* **sdk:** require avatar_src, last_access and domain_type on OrganizationMember ([07369d4](https://github.com/studio-design/studio-auth/commit/07369d44bead93496358b7355f0c66051df5d28b))
+* **sdk:** require error_description on OAuth JSON error responses ([eba8c59](https://github.com/studio-design/studio-auth/commit/eba8c59bf7825beb1ac6175200d7af89f4888ccb))
+* **sdk:** send a Basic challenge on every 401 from the token endpoint ([83b4efd](https://github.com/studio-design/studio-auth/commit/83b4efd119dcd35af1ede696cdd75ade2728e201))
+* **sdk:** stop returning instance in Problem Details ([d7564e5](https://github.com/studio-design/studio-auth/commit/d7564e599aa8ead0624b31cc108fd2cb44f28c69))
+* **token:** token exchange で交換先 API の scope だけを発行する ([18f30ef](https://github.com/studio-design/studio-auth/commit/18f30ef96ed7b1b46b4490704e1d4a6c104e9d6b))
+
 ## [0.8.5](https://github.com/studio-design/studio-auth/compare/sdk-v0.8.4...sdk-v0.8.5) (2026-11-22)
 
 
