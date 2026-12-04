@@ -327,11 +327,13 @@ Class | Method | HTTP request | Description
 *OrganizationApi* | **getMember** | **GET** /organizations/{organization_id}/members/{member_id} | メンバー取得（組織メンバー向け）
 *OrganizationApi* | **getMemberMe** | **GET** /organizations/{organization_id}/members/me | 自分自身の組織メンバー情報取得（組織メンバー向け）
 *OrganizationApi* | **getMyOrganization** | **GET** /organizations/{organization_id} | 自分が所属する組織情報取得（組織メンバー向け）
+*OrganizationApi* | **getMyOrganizationAuthenticationPolicy** | **GET** /organizations/{organization_id}/authentication-policy | 自組織の認証ポリシー取得（組織メンバー向け）
 *OrganizationApi* | **listMembers** | **GET** /organizations/{organization_id}/members | 組織メンバー一覧取得（組織メンバー向け）
 *OrganizationApi* | **removeMember** | **DELETE** /organizations/{organization_id}/members/{member_id} | メンバー削除（組織メンバー向け）
 *OrganizationApi* | **sendInvitation** | **POST** /organizations/{organization_id}/invitations | 組織Adminによるメンバー招待
 *OrganizationApi* | **updateMemberRole** | **PATCH** /organizations/{organization_id}/members/{member_id} | メンバーロール変更（組織メンバー向け）
 *OrganizationApi* | **updateMyOrganization** | **PATCH** /organizations/{organization_id} | 自分が所属する組織情報更新（組織メンバー向け）
+*OrganizationApi* | **updateMyOrganizationAuthenticationPolicy** | **PATCH** /organizations/{organization_id}/authentication-policy | 自組織の認証ポリシー更新（組織メンバー向け）
 *SystemApi* | **getHealthStatus** | **GET** /health | ヘルスチェック
 *SystemApi* | **getJwks** | **GET** /jwks | JSON Web Key Set の取得
 *SystemApi* | **getOAuthAuthorizationServerMetadata** | **GET** /.well-known/oauth-authorization-server | OAuth 2.0 Authorization Server Metadata
@@ -359,6 +361,7 @@ Class | Method | HTTP request | Description
 - AdminPortalSessionCreateRequest
 - AdminPortalSessionCreatedResponse
 - AdminPortalSessionForbiddenProblemDetails
+- CallbackProblemDetails
 - CheckSsoEnforcementResponse
 - Client
 - ClientAssertionSigningAlg
@@ -389,6 +392,7 @@ Class | Method | HTTP request | Description
 - JwkKeyUse
 - JwkSigningAlg
 - JwksResponse
+- LocalErrorProblemDetails
 - MemberDomainTypeCounts
 - MemberRoleCounts
 - MyOrganization
@@ -399,6 +403,7 @@ Class | Method | HTTP request | Description
 - OpenIDProviderMetadataResponse
 - Organization
 - OrganizationAuthenticationPolicy
+- OrganizationAuthenticationPolicyUpdateRequest
 - OrganizationInvitation
 - OrganizationInvitationCreateRequest
 - OrganizationInvitationCreatedResponse
@@ -465,4 +470,4 @@ MIT License - [LICENSE](LICENSE) を参照してください。
 
 ---
 
-このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.9.1`）。
+このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.9.2-rc.165`）。
