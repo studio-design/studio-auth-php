@@ -2189,7 +2189,7 @@ class AuthApi
      *
      * @param  string $token イントロスペクション対象のアクセストークン文字列（トークンレスポンスの &#x60;access_token&#x60; の値）。  本サーバーの introspection はアクセストークンのみを対象とします。リフレッシュトークンを 渡した場合は HTTP 200 で &#x60;active: false&#x60; が返ります（RFC 7662 Section 2.2）。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['introspectToken'] to see the possible values for this operation
@@ -2219,7 +2219,7 @@ class AuthApi
      *
      * @param  string $token イントロスペクション対象のアクセストークン文字列（トークンレスポンスの &#x60;access_token&#x60; の値）。  本サーバーの introspection はアクセストークンのみを対象とします。リフレッシュトークンを 渡した場合は HTTP 200 で &#x60;active: false&#x60; が返ります（RFC 7662 Section 2.2）。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['introspectToken'] to see the possible values for this operation
@@ -2292,7 +2292,7 @@ class AuthApi
      *
      * @param  string $token イントロスペクション対象のアクセストークン文字列（トークンレスポンスの &#x60;access_token&#x60; の値）。  本サーバーの introspection はアクセストークンのみを対象とします。リフレッシュトークンを 渡した場合は HTTP 200 で &#x60;active: false&#x60; が返ります（RFC 7662 Section 2.2）。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['introspectToken'] to see the possible values for this operation
@@ -2324,7 +2324,7 @@ class AuthApi
      *
      * @param  string $token イントロスペクション対象のアクセストークン文字列（トークンレスポンスの &#x60;access_token&#x60; の値）。  本サーバーの introspection はアクセストークンのみを対象とします。リフレッシュトークンを 渡した場合は HTTP 200 で &#x60;active: false&#x60; が返ります（RFC 7662 Section 2.2）。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['introspectToken'] to see the possible values for this operation
@@ -2415,7 +2415,7 @@ class AuthApi
      *
      * @param  string $token イントロスペクション対象のアクセストークン文字列（トークンレスポンスの &#x60;access_token&#x60; の値）。  本サーバーの introspection はアクセストークンのみを対象とします。リフレッシュトークンを 渡した場合は HTTP 200 で &#x60;active: false&#x60; が返ります（RFC 7662 Section 2.2）。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['introspectToken'] to see the possible values for this operation
@@ -2542,7 +2542,7 @@ class AuthApi
      * トークンエンドポイント
      *
      * @param  mixed|null $grantType grantType (required)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;private_key_jwt&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 &#x60;private_key_jwt&#x60; では省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。 (optional)
      * @param  string|null $clientSecret OAuth 2.0 クライアントシークレット。&#x60;client_secret_post&#x60; 認証方式でのみ使用します。  &#x60;client_assertion&#x60; と同時に送ることはできません（排他）。HTTP Basic 認証でクレデンシャルを送信する場合は本文に含めないでください。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;iat&#x60; は認可サーバーの現在時刻より未来であってはならず、&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。リプレイ検知のため短期間の一意性が強制されます (optional)
@@ -2592,7 +2592,7 @@ class AuthApi
      * トークンエンドポイント
      *
      * @param  mixed|null $grantType (required)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;private_key_jwt&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 &#x60;private_key_jwt&#x60; では省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。 (optional)
      * @param  string|null $clientSecret OAuth 2.0 クライアントシークレット。&#x60;client_secret_post&#x60; 認証方式でのみ使用します。  &#x60;client_assertion&#x60; と同時に送ることはできません（排他）。HTTP Basic 認証でクレデンシャルを送信する場合は本文に含めないでください。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;iat&#x60; は認可サーバーの現在時刻より未来であってはならず、&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。リプレイ検知のため短期間の一意性が強制されます (optional)
@@ -2685,7 +2685,7 @@ class AuthApi
      * トークンエンドポイント
      *
      * @param  mixed|null $grantType (required)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;private_key_jwt&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 &#x60;private_key_jwt&#x60; では省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。 (optional)
      * @param  string|null $clientSecret OAuth 2.0 クライアントシークレット。&#x60;client_secret_post&#x60; 認証方式でのみ使用します。  &#x60;client_assertion&#x60; と同時に送ることはできません（排他）。HTTP Basic 認証でクレデンシャルを送信する場合は本文に含めないでください。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;iat&#x60; は認可サーバーの現在時刻より未来であってはならず、&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。リプレイ検知のため短期間の一意性が強制されます (optional)
@@ -2737,7 +2737,7 @@ class AuthApi
      * トークンエンドポイント
      *
      * @param  mixed|null $grantType (required)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;private_key_jwt&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 &#x60;private_key_jwt&#x60; では省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。 (optional)
      * @param  string|null $clientSecret OAuth 2.0 クライアントシークレット。&#x60;client_secret_post&#x60; 認証方式でのみ使用します。  &#x60;client_assertion&#x60; と同時に送ることはできません（排他）。HTTP Basic 認証でクレデンシャルを送信する場合は本文に含めないでください。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;iat&#x60; は認可サーバーの現在時刻より未来であってはならず、&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。リプレイ検知のため短期間の一意性が強制されます (optional)
@@ -2848,7 +2848,7 @@ class AuthApi
      * Create request for operation 'issueTokens'
      *
      * @param  mixed|null $grantType (required)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;private_key_jwt&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  HTTP Basic 認証で送信する場合（&#x60;client_secret_basic&#x60;）は本文での指定は任意です。 &#x60;client_secret_post&#x60; / &#x60;none&#x60; で送信する場合は本文に含めることが必須です。 &#x60;private_key_jwt&#x60; では省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。 (optional)
      * @param  string|null $clientSecret OAuth 2.0 クライアントシークレット。&#x60;client_secret_post&#x60; 認証方式でのみ使用します。  &#x60;client_assertion&#x60; と同時に送ることはできません（排他）。HTTP Basic 認証でクレデンシャルを送信する場合は本文に含めないでください。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;iat&#x60; は認可サーバーの現在時刻より未来であってはならず、&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。リプレイ検知のため短期間の一意性が強制されます (optional)
@@ -3309,7 +3309,7 @@ class AuthApi
      *
      * @param  string $token 無効化するリフレッシュトークン文字列。  本サーバーが無効化できるのはリフレッシュトークンのみです。アクセストークンを渡した場合も HTTP 200 が返りますが（RFC 7009 Section 2.2.1 の &#x60;unsupported_token_type&#x60; エラーは返しません）、 そのアクセストークンは無効にはなりません。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeToken'] to see the possible values for this operation
@@ -3337,7 +3337,7 @@ class AuthApi
      *
      * @param  string $token 無効化するリフレッシュトークン文字列。  本サーバーが無効化できるのはリフレッシュトークンのみです。アクセストークンを渡した場合も HTTP 200 が返りますが（RFC 7009 Section 2.2.1 の &#x60;unsupported_token_type&#x60; エラーは返しません）、 そのアクセストークンは無効にはなりません。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeToken'] to see the possible values for this operation
@@ -3391,7 +3391,7 @@ class AuthApi
      *
      * @param  string $token 無効化するリフレッシュトークン文字列。  本サーバーが無効化できるのはリフレッシュトークンのみです。アクセストークンを渡した場合も HTTP 200 が返りますが（RFC 7009 Section 2.2.1 の &#x60;unsupported_token_type&#x60; エラーは返しません）、 そのアクセストークンは無効にはなりません。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeToken'] to see the possible values for this operation
@@ -3423,7 +3423,7 @@ class AuthApi
      *
      * @param  string $token 無効化するリフレッシュトークン文字列。  本サーバーが無効化できるのはリフレッシュトークンのみです。アクセストークンを渡した場合も HTTP 200 が返りますが（RFC 7009 Section 2.2.1 の &#x60;unsupported_token_type&#x60; エラーは返しません）、 そのアクセストークンは無効にはなりません。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeToken'] to see the possible values for this operation
@@ -3501,7 +3501,7 @@ class AuthApi
      *
      * @param  string $token 無効化するリフレッシュトークン文字列。  本サーバーが無効化できるのはリフレッシュトークンのみです。アクセストークンを渡した場合も HTTP 200 が返りますが（RFC 7009 Section 2.2.1 の &#x60;unsupported_token_type&#x60; エラーは返しません）、 そのアクセストークンは無効にはなりません。 (required)
      * @param  \Studio\Auth\Model\TokenTypeHint|null $tokenTypeHint (optional)
-     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は本文に含めることが必須です。HTTP Basic 認証の場合は本文には含めません。 (optional)
+     * @param  string|null $clientId OAuth 2.0 クライアント識別子。  &#x60;private_key_jwt&#x60; で認証する場合は省略でき、省略すると &#x60;client_assertion&#x60; の &#x60;sub&#x60; でクライアントを特定します。&#x60;client_assertion&#x60; が 8,192 バイトを超える場合は省略できません。 送る場合は、前後の空白を除いた値が &#x60;sub&#x60; と同じ文字列である必要があります。HTTP Basic 認証の場合は本文には含めません。 (optional)
      * @param  string|null $clientAssertionType &#x60;client_assertion&#x60; が JWT bearer assertion であることを示す識別子 (RFC 7521 §4.2)。 &#x60;private_key_jwt&#x60; 認証方式を使う場合は必ず &#x60;client_assertion&#x60; と同時に送信してください。 (optional)
      * @param  string|null $clientAssertion &#x60;private_key_jwt&#x60; 認証方式 (RFC 7523) におけるクライアントアサーション JWT。 検証規則はトークンエンドポイントと同じです。  - &#x60;header.alg&#x60;: 認可サーバーが対応する非対称アルゴリズム (&#x60;RS256&#x60; / &#x60;ES256&#x60;) - &#x60;header.kid&#x60;: 認可サーバーに登録された公開鍵の識別子 - &#x60;iss&#x60; / &#x60;sub&#x60;: ともに &#x60;client_id&#x60; と一致する必要があります - &#x60;aud&#x60;: Issuer URL（トークンエンドポイント URL も現在は受理します） - &#x60;exp&#x60; / &#x60;iat&#x60;: 必須。&#x60;exp - iat&#x60; は認可サーバーの許容ライフタイム以内 - &#x60;jti&#x60;: 必須。トークンエンドポイントと共通のストアでリプレイを検知します (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeToken'] to see the possible values for this operation
