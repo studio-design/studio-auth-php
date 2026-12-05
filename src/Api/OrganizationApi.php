@@ -820,12 +820,12 @@ class OrganizationApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Studio\Auth\Model\OrganizationMember
+     * @return \Studio\Auth\Model\OrganizationMemberMe
      */
     public function getMemberMe(
         string $organizationId,
         string $contentType = self::contentTypes['getMemberMe'][0]
-    ): \Studio\Auth\Model\OrganizationMember
+    ): \Studio\Auth\Model\OrganizationMemberMe
     {
         [$response] = $this->getMemberMeWithHttpInfo($organizationId, $contentType);
 
@@ -842,7 +842,7 @@ class OrganizationApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \Studio\Auth\Model\OrganizationMember, 1: int, 2: array<string, string[]>}
+     * @return array{0: \Studio\Auth\Model\OrganizationMemberMe, 1: int, 2: array<string, string[]>}
      */
     public function getMemberMeWithHttpInfo(
         string $organizationId,
@@ -886,7 +886,7 @@ class OrganizationApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Studio\Auth\Model\OrganizationMember',
+                '\Studio\Auth\Model\OrganizationMemberMe',
                 $request,
                 $response,
             );
@@ -937,7 +937,7 @@ class OrganizationApi
         string $contentType = self::contentTypes['getMemberMe'][0]
     ): PromiseInterface
     {
-        $returnType = '\Studio\Auth\Model\OrganizationMember';
+        $returnType = '\Studio\Auth\Model\OrganizationMemberMe';
         $request = $this->getMemberMeRequest($organizationId, $contentType);
 
         return $this->client

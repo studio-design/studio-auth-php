@@ -408,9 +408,11 @@ Class | Method | HTTP request | Description
 - OrganizationInvitationCreateRequest
 - OrganizationInvitationCreatedResponse
 - OrganizationMember
+- OrganizationMemberCapabilities
 - OrganizationMemberDetail
 - OrganizationMemberDomainType
 - OrganizationMemberListResponse
+- OrganizationMemberMe
 - OrganizationMemberProblemDetails
 - OrganizationMemberSortBy
 - OrganizationMemberUpdateRequest
@@ -470,4 +472,4 @@ MIT License - [LICENSE](LICENSE) を参照してください。
 
 ---
 
-このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.10.0`）。
+このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.10.1-rc.170`）。
