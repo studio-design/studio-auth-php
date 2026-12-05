@@ -1,5 +1,27 @@
 # studio-design/studio-auth-php
 
+## [0.10.0](https://github.com/studio-design/studio-auth/compare/sdk-v0.9.1...sdk-v0.10.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** a request authenticating with client_assertion that names no usable client (client_id missing with an unreadable or malformed sub, or a client_id that fails the format) now gets 401 invalid_client instead of 400 invalid_request, except for Token Exchange. A client_id that differs from the registered value in spelling (for example case) is rejected.
+* **sdk:** In the TS SDK, the error types InitiateAuthorizationErrors[400], HandleIdpCallbackErrors[400] and [403], EndSessionErrors[400] and EndSessionPostErrors[400] change from string to Problem Details. A call that sends `Accept: text/html` still gets a string at runtime. The PHP SDK only gains the CallbackProblemDetails model.
+
+### Features
+
+* **sdk:** add acr and auth_time to the introspection response ([d7589a7](https://github.com/studio-design/studio-auth/commit/d7589a7aa4bed530a0c531ac65f5c2e823da3af4))
+* **sdk:** add the organization-member endpoints that read and update an organization's authentication policy ([cdd7c9a](https://github.com/studio-design/studio-auth/commit/cdd7c9a0fe71bf3adea0c34a78b7091fde2ea931))
+* SSO ログインに acr を発行し、アクセストークンと introspection に acr / auth_time を載せる ([95ef3cf](https://github.com/studio-design/studio-auth/commit/95ef3cf502bf20857fbd7510fecac663cb764a0b))
+
+
+### Bug Fixes
+
+* **sdk:** declare application/problem+json on browser endpoint error responses ([2a7e90a](https://github.com/studio-design/studio-auth/commit/2a7e90a4d994efb00947f165ffb91e4c4e5b5290))
+* **sdk:** declare the extension members of browser endpoint 400 errors ([4f72139](https://github.com/studio-design/studio-auth/commit/4f7213977de7289f9ddfdda768ac8c9b95c31f32))
+* **sdk:** make client_id optional with a client assertion on the token, revoke and introspect endpoints ([57ae43a](https://github.com/studio-design/studio-auth/commit/57ae43af2482029fb3d5f3950c368c084643b1d5))
+* **sdk:** state that client_id is required with a client assertion over 8192 bytes ([cf06ed2](https://github.com/studio-design/studio-auth/commit/cf06ed2e50a932a64014d3062412d58331db23b3))
+
 ## [0.9.1](https://github.com/studio-design/studio-auth/compare/sdk-v0.9.0...sdk-v0.9.1) (2026-12-03)
 
 
