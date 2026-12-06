@@ -328,8 +328,10 @@ Class | Method | HTTP request | Description
 *OrganizationApi* | **getMemberMe** | **GET** /organizations/{organization_id}/members/me | 自分自身の組織メンバー情報取得（組織メンバー向け）
 *OrganizationApi* | **getMyOrganization** | **GET** /organizations/{organization_id} | 自分が所属する組織情報取得（組織メンバー向け）
 *OrganizationApi* | **getMyOrganizationAuthenticationPolicy** | **GET** /organizations/{organization_id}/authentication-policy | 自組織の認証ポリシー取得（組織メンバー向け）
+*OrganizationApi* | **listInvitations** | **GET** /organizations/{organization_id}/invitations | 保留中の招待一覧取得（組織メンバー向け）
 *OrganizationApi* | **listMembers** | **GET** /organizations/{organization_id}/members | 組織メンバー一覧取得（組織メンバー向け）
 *OrganizationApi* | **removeMember** | **DELETE** /organizations/{organization_id}/members/{member_id} | メンバー削除（組織メンバー向け）
+*OrganizationApi* | **revokeInvitation** | **DELETE** /organizations/{organization_id}/invitations/{invitation_id} | 招待取消（組織メンバー向け）
 *OrganizationApi* | **sendInvitation** | **POST** /organizations/{organization_id}/invitations | 組織Adminによるメンバー招待
 *OrganizationApi* | **updateMemberRole** | **PATCH** /organizations/{organization_id}/members/{member_id} | メンバーロール変更（組織メンバー向け）
 *OrganizationApi* | **updateMyOrganization** | **PATCH** /organizations/{organization_id} | 自分が所属する組織情報更新（組織メンバー向け）
@@ -407,10 +409,13 @@ Class | Method | HTTP request | Description
 - OrganizationInvitation
 - OrganizationInvitationCreateRequest
 - OrganizationInvitationCreatedResponse
+- OrganizationInvitationListResponse
 - OrganizationMember
+- OrganizationMemberCapabilities
 - OrganizationMemberDetail
 - OrganizationMemberDomainType
 - OrganizationMemberListResponse
+- OrganizationMemberMe
 - OrganizationMemberProblemDetails
 - OrganizationMemberSortBy
 - OrganizationMemberUpdateRequest
@@ -470,4 +475,4 @@ MIT License - [LICENSE](LICENSE) を参照してください。
 
 ---
 
-このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.10.0`）。
+このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.10.1-rc.171`）。

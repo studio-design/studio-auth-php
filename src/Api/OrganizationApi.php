@@ -93,10 +93,16 @@ class OrganizationApi
         'getMyOrganizationAuthenticationPolicy' => [
             'application/json',
         ],
+        'listInvitations' => [
+            'application/json',
+        ],
         'listMembers' => [
             'application/json',
         ],
         'removeMember' => [
+            'application/json',
+        ],
+        'revokeInvitation' => [
             'application/json',
         ],
         'sendInvitation' => [
@@ -820,12 +826,12 @@ class OrganizationApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \Studio\Auth\Model\OrganizationMember
+     * @return \Studio\Auth\Model\OrganizationMemberMe
      */
     public function getMemberMe(
         string $organizationId,
         string $contentType = self::contentTypes['getMemberMe'][0]
-    ): \Studio\Auth\Model\OrganizationMember
+    ): \Studio\Auth\Model\OrganizationMemberMe
     {
         [$response] = $this->getMemberMeWithHttpInfo($organizationId, $contentType);
 
@@ -842,7 +848,7 @@ class OrganizationApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \Studio\Auth\Model\OrganizationMember, 1: int, 2: array<string, string[]>}
+     * @return array{0: \Studio\Auth\Model\OrganizationMemberMe, 1: int, 2: array<string, string[]>}
      */
     public function getMemberMeWithHttpInfo(
         string $organizationId,
@@ -886,7 +892,7 @@ class OrganizationApi
             }
 
             return $this->handleResponseWithDataType(
-                '\Studio\Auth\Model\OrganizationMember',
+                '\Studio\Auth\Model\OrganizationMemberMe',
                 $request,
                 $response,
             );
@@ -937,7 +943,7 @@ class OrganizationApi
         string $contentType = self::contentTypes['getMemberMe'][0]
     ): PromiseInterface
     {
-        $returnType = '\Studio\Auth\Model\OrganizationMember';
+        $returnType = '\Studio\Auth\Model\OrganizationMemberMe';
         $request = $this->getMemberMeRequest($organizationId, $contentType);
 
         return $this->client
@@ -1634,6 +1640,354 @@ class OrganizationApi
         $httpBody = '';
         $multipart = false;
 
+
+
+        // path params
+        if ($organizationId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'organization_id' . '}',
+                ObjectSerializer::toPathValue($organizationId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (JsonException $e) {
+                    throw new InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listInvitations
+     *
+     * 保留中の招待一覧取得（組織メンバー向け）
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  int|null $page 取得するページ番号（1始まり）。 (optional, default to 1)
+     * @param  int|null $perPage 1ページあたりの取得件数。 (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInvitations'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Studio\Auth\Model\OrganizationInvitationListResponse
+     */
+    public function listInvitations(
+        string $organizationId,
+        ?int $page = 1,
+        ?int $perPage = 20,
+        string $contentType = self::contentTypes['listInvitations'][0]
+    ): \Studio\Auth\Model\OrganizationInvitationListResponse
+    {
+        [$response] = $this->listInvitationsWithHttpInfo($organizationId, $page, $perPage, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation listInvitationsWithHttpInfo
+     *
+     * 保留中の招待一覧取得（組織メンバー向け）
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  int|null $page 取得するページ番号（1始まり）。 (optional, default to 1)
+     * @param  int|null $perPage 1ページあたりの取得件数。 (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInvitations'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \Studio\Auth\Model\OrganizationInvitationListResponse, 1: int, 2: array<string, string[]>}
+     */
+    public function listInvitationsWithHttpInfo(
+        string $organizationId,
+        ?int $page = 1,
+        ?int $perPage = 20,
+        string $contentType = self::contentTypes['listInvitations'][0]
+    ): array
+    {
+        $request = $this->listInvitationsRequest($organizationId, $page, $perPage, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (TransferException $e) {
+                $response = self::responseOf($e);
+
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $response?->getHeaders(),
+                    $response !== null ? (string) $response->getBody() : null,
+                    $e,
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            // Non-2xx responses are thrown as ApiException by Guzzle (http_errors=true),
+            // so execution reaches here only for 2xx. The guard below is a safety net for
+            // edge cases such as 1xx/3xx responses that bypass Guzzle's RequestException.
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Unexpected non-2xx response status received from API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Studio\Auth\Model\OrganizationInvitationListResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            $problem = ApiException::problemFromResponse($e->getResponseHeaders(), $e->getResponseBody());
+
+            throw ApiException::specialize($e, $problem);
+        }
+    }
+
+    /**
+     * Operation listInvitationsAsync
+     *
+     * 保留中の招待一覧取得（組織メンバー向け）
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  int|null $page 取得するページ番号（1始まり）。 (optional, default to 1)
+     * @param  int|null $perPage 1ページあたりの取得件数。 (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInvitations'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listInvitationsAsync(
+        string $organizationId,
+        ?int $page = 1,
+        ?int $perPage = 20,
+        string $contentType = self::contentTypes['listInvitations'][0]
+    ): PromiseInterface
+    {
+        return $this->listInvitationsAsyncWithHttpInfo($organizationId, $page, $perPage, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listInvitationsAsyncWithHttpInfo
+     *
+     * 保留中の招待一覧取得（組織メンバー向け）
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  int|null $page 取得するページ番号（1始まり）。 (optional, default to 1)
+     * @param  int|null $perPage 1ページあたりの取得件数。 (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInvitations'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function listInvitationsAsyncWithHttpInfo(
+        string $organizationId,
+        ?int $page = 1,
+        ?int $perPage = 20,
+        string $contentType = self::contentTypes['listInvitations'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Studio\Auth\Model\OrganizationInvitationListResponse';
+        $request = $this->listInvitationsRequest($organizationId, $page, $perPage, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception instanceof TransferException ? self::responseOf($exception) : null;
+
+                    if ($response !== null) {
+                        $statusCode = $response->getStatusCode();
+                        $body = (string) $response->getBody();
+                        $headers = $response->getHeaders();
+
+                        $base = new ApiException(
+                            sprintf(
+                                '[%d] Error connecting to the API (%s)',
+                                $statusCode,
+                                $exception->getRequest()->getUri()
+                            ),
+                            $statusCode,
+                            $headers,
+                            $body,
+                            $exception,
+                        );
+
+                        $problem = ApiException::problemFromResponse($headers, $body);
+
+                        throw ApiException::specialize($base, $problem);
+                    }
+
+                    if ($exception instanceof TransferException) {
+                        // A transport failure without a response carries no HTTP metadata — surface
+                        // it as the base ApiException with status 0, the same contract as the
+                        // synchronous path.
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null,
+                            $exception,
+                        );
+                    }
+
+                    // Any other rejection reason is outside the transport-error contract. The
+                    // synchronous path only converts TransferException, so mirror
+                    // it: rethrow a Throwable unchanged, and normalize a non-Throwable reason into
+                    // Guzzle's RejectionException instead of letting a PHP Error escape.
+                    throw Create::exceptionFor($exception);
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listInvitations'
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  int|null $page 取得するページ番号（1始まり）。 (optional, default to 1)
+     * @param  int|null $perPage 1ページあたりの取得件数。 (optional, default to 20)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listInvitations'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listInvitationsRequest(
+        string $organizationId,
+        ?int $page = 1,
+        ?int $perPage = 20,
+        string $contentType = self::contentTypes['listInvitations'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'organizationId' is set
+        if ($organizationId === null || (is_array($organizationId) && count($organizationId) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $organizationId when calling listInvitations'
+            );
+        }
+
+        if ($page !== null && $page < 1) {
+            throw new InvalidArgumentException('invalid value for "$page" when calling OrganizationApi.listInvitations, must be bigger than or equal to 1.');
+        }
+        
+        if ($perPage !== null && $perPage > 100) {
+            throw new InvalidArgumentException('invalid value for "$perPage" when calling OrganizationApi.listInvitations, must be smaller than or equal to 100.');
+        }
+        if ($perPage !== null && $perPage < 1) {
+            throw new InvalidArgumentException('invalid value for "$perPage" when calling OrganizationApi.listInvitations, must be bigger than or equal to 1.');
+        }
+        
+
+        $resourcePath = '/organizations/{organization_id}/invitations';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $perPage,
+            'per_page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -2405,6 +2759,296 @@ class OrganizationApi
             $resourcePath = str_replace(
                 '{' . 'member_id' . '}',
                 ObjectSerializer::toPathValue($memberId),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (JsonException $e) {
+                    throw new InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation revokeInvitation
+     *
+     * 招待取消（組織メンバー向け）
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  string $invitationId 招待識別子（UUID形式）。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeInvitation'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return void
+     */
+    public function revokeInvitation(
+        string $organizationId,
+        string $invitationId,
+        string $contentType = self::contentTypes['revokeInvitation'][0]
+    ): void
+    {
+        $this->revokeInvitationWithHttpInfo($organizationId, $invitationId, $contentType);
+    }
+
+    /**
+     * Operation revokeInvitationWithHttpInfo
+     *
+     * 招待取消（組織メンバー向け）
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  string $invitationId 招待識別子（UUID形式）。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeInvitation'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: null, 1: int, 2: array<string, string[]>}
+     */
+    public function revokeInvitationWithHttpInfo(
+        string $organizationId,
+        string $invitationId,
+        string $contentType = self::contentTypes['revokeInvitation'][0]
+    ): array
+    {
+        $request = $this->revokeInvitationRequest($organizationId, $invitationId, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (TransferException $e) {
+                $response = self::responseOf($e);
+
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $response?->getHeaders(),
+                    $response !== null ? (string) $response->getBody() : null,
+                    $e,
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            return [null, $statusCode, $response->getHeaders()];
+        } catch (ApiException $e) {
+            $problem = ApiException::problemFromResponse($e->getResponseHeaders(), $e->getResponseBody());
+
+            throw ApiException::specialize($e, $problem);
+        }
+    }
+
+    /**
+     * Operation revokeInvitationAsync
+     *
+     * 招待取消（組織メンバー向け）
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  string $invitationId 招待識別子（UUID形式）。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeInvitation'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function revokeInvitationAsync(
+        string $organizationId,
+        string $invitationId,
+        string $contentType = self::contentTypes['revokeInvitation'][0]
+    ): PromiseInterface
+    {
+        return $this->revokeInvitationAsyncWithHttpInfo($organizationId, $invitationId, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation revokeInvitationAsyncWithHttpInfo
+     *
+     * 招待取消（組織メンバー向け）
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  string $invitationId 招待識別子（UUID形式）。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeInvitation'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function revokeInvitationAsyncWithHttpInfo(
+        string $organizationId,
+        string $invitationId,
+        string $contentType = self::contentTypes['revokeInvitation'][0]
+    ): PromiseInterface
+    {
+        $returnType = '';
+        $request = $this->revokeInvitationRequest($organizationId, $invitationId, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception instanceof TransferException ? self::responseOf($exception) : null;
+
+                    if ($response !== null) {
+                        $statusCode = $response->getStatusCode();
+                        $body = (string) $response->getBody();
+                        $headers = $response->getHeaders();
+
+                        $base = new ApiException(
+                            sprintf(
+                                '[%d] Error connecting to the API (%s)',
+                                $statusCode,
+                                $exception->getRequest()->getUri()
+                            ),
+                            $statusCode,
+                            $headers,
+                            $body,
+                            $exception,
+                        );
+
+                        $problem = ApiException::problemFromResponse($headers, $body);
+
+                        throw ApiException::specialize($base, $problem);
+                    }
+
+                    if ($exception instanceof TransferException) {
+                        // A transport failure without a response carries no HTTP metadata — surface
+                        // it as the base ApiException with status 0, the same contract as the
+                        // synchronous path.
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null,
+                            $exception,
+                        );
+                    }
+
+                    // Any other rejection reason is outside the transport-error contract. The
+                    // synchronous path only converts TransferException, so mirror
+                    // it: rethrow a Throwable unchanged, and normalize a non-Throwable reason into
+                    // Guzzle's RejectionException instead of letting a PHP Error escape.
+                    throw Create::exceptionFor($exception);
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'revokeInvitation'
+     *
+     * @param  string $organizationId 組織識別子（UUID形式）。 (required)
+     * @param  string $invitationId 招待識別子（UUID形式）。 (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['revokeInvitation'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function revokeInvitationRequest(
+        string $organizationId,
+        string $invitationId,
+        string $contentType = self::contentTypes['revokeInvitation'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'organizationId' is set
+        if ($organizationId === null || (is_array($organizationId) && count($organizationId) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $organizationId when calling revokeInvitation'
+            );
+        }
+
+        // verify the required parameter 'invitationId' is set
+        if ($invitationId === null || (is_array($invitationId) && count($invitationId) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $invitationId when calling revokeInvitation'
+            );
+        }
+
+
+        $resourcePath = '/organizations/{organization_id}/invitations/{invitation_id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($organizationId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'organization_id' . '}',
+                ObjectSerializer::toPathValue($organizationId),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($invitationId !== null) {
+            $resourcePath = str_replace(
+                '{' . 'invitation_id' . '}',
+                ObjectSerializer::toPathValue($invitationId),
                 $resourcePath
             );
         }
