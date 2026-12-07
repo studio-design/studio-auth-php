@@ -120,6 +120,9 @@ class AdminApi
         'removeOrganizationMember' => [
             'application/json',
         ],
+        'resetUserMfa' => [
+            'application/json',
+        ],
         'revokeOrganizationInvitation' => [
             'application/json',
         ],
@@ -4697,6 +4700,308 @@ class AdminApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation resetUserMfa
+     *
+     * ユーザーの MFA リセット
+     *
+     * @param  \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest adminUserMfaResetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetUserMfa'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Studio\Auth\Model\AdminUserMfaResetResponse
+     */
+    public function resetUserMfa(
+        \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest,
+        string $contentType = self::contentTypes['resetUserMfa'][0]
+    ): \Studio\Auth\Model\AdminUserMfaResetResponse
+    {
+        [$response] = $this->resetUserMfaWithHttpInfo($adminUserMfaResetRequest, $contentType);
+
+        return $response;
+    }
+
+    /**
+     * Operation resetUserMfaWithHttpInfo
+     *
+     * ユーザーの MFA リセット
+     *
+     * @param  \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetUserMfa'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \Studio\Auth\Model\AdminUserMfaResetResponse, 1: int, 2: array<string, string[]>}
+     */
+    public function resetUserMfaWithHttpInfo(
+        \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest,
+        string $contentType = self::contentTypes['resetUserMfa'][0]
+    ): array
+    {
+        $request = $this->resetUserMfaRequest($adminUserMfaResetRequest, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (TransferException $e) {
+                $response = self::responseOf($e);
+
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $response?->getHeaders(),
+                    $response !== null ? (string) $response->getBody() : null,
+                    $e,
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            // Non-2xx responses are thrown as ApiException by Guzzle (http_errors=true),
+            // so execution reaches here only for 2xx. The guard below is a safety net for
+            // edge cases such as 1xx/3xx responses that bypass Guzzle's RequestException.
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Unexpected non-2xx response status received from API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Studio\Auth\Model\AdminUserMfaResetResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            $problem = ApiException::problemFromResponse($e->getResponseHeaders(), $e->getResponseBody());
+
+            throw ApiException::specialize($e, $problem);
+        }
+    }
+
+    /**
+     * Operation resetUserMfaAsync
+     *
+     * ユーザーの MFA リセット
+     *
+     * @param  \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetUserMfa'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function resetUserMfaAsync(
+        \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest,
+        string $contentType = self::contentTypes['resetUserMfa'][0]
+    ): PromiseInterface
+    {
+        return $this->resetUserMfaAsyncWithHttpInfo($adminUserMfaResetRequest, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation resetUserMfaAsyncWithHttpInfo
+     *
+     * ユーザーの MFA リセット
+     *
+     * @param  \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetUserMfa'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function resetUserMfaAsyncWithHttpInfo(
+        \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest,
+        string $contentType = self::contentTypes['resetUserMfa'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Studio\Auth\Model\AdminUserMfaResetResponse';
+        $request = $this->resetUserMfaRequest($adminUserMfaResetRequest, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception instanceof TransferException ? self::responseOf($exception) : null;
+
+                    if ($response !== null) {
+                        $statusCode = $response->getStatusCode();
+                        $body = (string) $response->getBody();
+                        $headers = $response->getHeaders();
+
+                        $base = new ApiException(
+                            sprintf(
+                                '[%d] Error connecting to the API (%s)',
+                                $statusCode,
+                                $exception->getRequest()->getUri()
+                            ),
+                            $statusCode,
+                            $headers,
+                            $body,
+                            $exception,
+                        );
+
+                        $problem = ApiException::problemFromResponse($headers, $body);
+
+                        throw ApiException::specialize($base, $problem);
+                    }
+
+                    if ($exception instanceof TransferException) {
+                        // A transport failure without a response carries no HTTP metadata — surface
+                        // it as the base ApiException with status 0, the same contract as the
+                        // synchronous path.
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null,
+                            $exception,
+                        );
+                    }
+
+                    // Any other rejection reason is outside the transport-error contract. The
+                    // synchronous path only converts TransferException, so mirror
+                    // it: rethrow a Throwable unchanged, and normalize a non-Throwable reason into
+                    // Guzzle's RejectionException instead of letting a PHP Error escape.
+                    throw Create::exceptionFor($exception);
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'resetUserMfa'
+     *
+     * @param  \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['resetUserMfa'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function resetUserMfaRequest(
+        \Studio\Auth\Model\AdminUserMfaResetRequest $adminUserMfaResetRequest,
+        string $contentType = self::contentTypes['resetUserMfa'][0]
+    ): Request
+    {
+
+        // verify the required parameter 'adminUserMfaResetRequest' is set
+        if ($adminUserMfaResetRequest === null || (is_array($adminUserMfaResetRequest) && count($adminUserMfaResetRequest) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $adminUserMfaResetRequest when calling resetUserMfa'
+            );
+        }
+
+
+        $resourcePath = '/admin/users/mfa-resets';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($adminUserMfaResetRequest)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($adminUserMfaResetRequest), JSON_THROW_ON_ERROR);
+                } catch (JsonException $e) {
+                    throw new InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $adminUserMfaResetRequest;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (JsonException $e) {
+                    throw new InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (JWT) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
