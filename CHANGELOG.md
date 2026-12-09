@@ -1,5 +1,26 @@
 # studio-design/studio-auth-php
 
+## [0.11.0](https://github.com/studio-design/studio-auth/compare/sdk-v0.10.0...sdk-v0.11.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** the PHP SDK's getMemberMe() now returns OrganizationMemberMe, which the generator emits as its own class rather than a subclass of OrganizationMember. Code that types the result as OrganizationMember must switch to OrganizationMemberMe.
+
+### Features
+
+* **sdk:** add organization endpoints to list and revoke pending invitations ([d46c4e3](https://github.com/studio-design/studio-auth/commit/d46c4e3edcb2e3e0518f6150ea641600840f417e))
+* **sdk:** add POST /admin/users/mfa-resets to remove a user's second factors ([83e838d](https://github.com/studio-design/studio-auth/commit/83e838d28efe09dd28012b285c3b8e2ded9e7494))
+* **sdk:** declare the caller's capabilities on members/me ([6aeb1f4](https://github.com/studio-design/studio-auth/commit/6aeb1f4a1cfccf27b3c0f7effddf9a11f31fbd51))
+
+
+### Bug Fixes
+
+* **deps:** update frontend minor/patch ([14dd8cd](https://github.com/studio-design/studio-auth/commit/14dd8cd7389c0f1e87d911a53fb4ca348e3824f9))
+* **deps:** update frontend minor/patch ([7aa4cea](https://github.com/studio-design/studio-auth/commit/7aa4ceab73143f2a65620787bec327c65f4ac65a))
+* **sdk:** declare the validation and internal error problem shapes of POST /admin/users/mfa-resets ([f74943c](https://github.com/studio-design/studio-auth/commit/f74943c0729778738165db125855956d4758bedb))
+* **sdk:** クライアント削除で、そのクライアントに発行したものだけを消し、他のログインを巻き込まない ([3beacbf](https://github.com/studio-design/studio-auth/commit/3beacbffd7bdfdebbeae0e19eddc798c27728a49))
+
 ## [0.10.0](https://github.com/studio-design/studio-auth/compare/sdk-v0.9.1...sdk-v0.10.0) (2026-12-05)
 
 
