@@ -430,7 +430,7 @@ class AdminOrganizationUpdateRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets isActive
      *
-     * @param bool|null $isActive 組織の有効/無効を切り替えます。 `false` を指定すると組織を無効化（論理削除）し、 `true` を指定すると再有効化します。
+     * @param bool|null $isActive 組織の有効/無効を切り替えます。 `false` を指定すると組織を無効化（論理削除）し、 `true` を指定すると再有効化します。 無効な組織では、組織 API（`/organizations/{organization_id}/_*`）がメンバーにも 403 を返し、 組織に紐づく認可コードの交換とリフレッシュトークンの更新が `invalid_grant` になり、 組織に紐づくアクセストークンは introspection で `active: false` になります。 再有効化すると、発行済みのリフレッシュトークンも再び使えます。
      *
      * @return $this
      */

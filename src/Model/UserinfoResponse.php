@@ -446,7 +446,7 @@ class UserinfoResponse implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets orgId
      *
-     * @param string|null $orgId アクセストークンに紐づく組織識別子（UUID形式）。 スコープによらず常に返却され、組織コンテキストを持たないトークンでは `null`。
+     * @param string|null $orgId アクセストークンに紐づく組織識別子（UUID形式）。 スコープによらず常に返却され、組織コンテキストを持たないトークンでは `null`。 値が返るのは、ユーザーがその組織に所属していて組織が有効なときだけです（そうでなければ 401）。
      *
      * @return $this
      */
