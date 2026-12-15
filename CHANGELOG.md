@@ -1,5 +1,28 @@
 # studio-design/studio-auth-php
 
+## [0.11.1](https://github.com/studio-design/studio-auth/compare/sdk-v0.11.0...sdk-v0.11.1) (2026-12-15)
+
+
+### Features
+
+* **sdk:** declare request and request_uri on authorize and their not-supported errors ([96722ba](https://github.com/studio-design/studio-auth/commit/96722bad925723df2e525d9925d31997893fa4c5)), closes [#2876](https://github.com/studio-design/studio-auth/issues/2876)
+* **sdk:** describe the Cache-Control of the SSO enforcement check ([0fa018c](https://github.com/studio-design/studio-auth/commit/0fa018c4bade3813896b5ba8eea81c1d42224408))
+* **sdk:** describe the reauthentication challenge on organization administration ([5a54174](https://github.com/studio-design/studio-auth/commit/5a541747d193628356c464b081f7e4e365641ed2))
+* **sdk:** describe the reauthentication challenge on the admin API ([a470820](https://github.com/studio-design/studio-auth/commit/a470820c8b64069e7717f87e865d154651cbfce5))
+* SSO 強制判定 API の応答に、判定の値で長さを変えた Cache-Control を付ける ([f33befa](https://github.com/studio-design/studio-auth/commit/f33befa83a64d31ced85c17d970802a35fb03c82))
+
+
+### Bug Fixes
+
+* **deps:** update frontend minor/patch ([9649874](https://github.com/studio-design/studio-auth/commit/96498749721a956206a18503b900b1127ea098d2))
+* **deps:** update frontend minor/patch ([67f4143](https://github.com/studio-design/studio-auth/commit/67f414323ee473f96c500ab13e2e9fac617c502d))
+* **deps:** update frontend minor/patch ([5ef3f0c](https://github.com/studio-design/studio-auth/commit/5ef3f0c8b20e2b6c9a7215e724aae468e5b02541))
+* **deps:** update frontend minor/patch ([3a5e56a](https://github.com/studio-design/studio-auth/commit/3a5e56a9c66603e748eb4b8c8842efda9e5f4284))
+* **sdk:** describe how deactivating an organization affects its APIs and tokens ([02fbf18](https://github.com/studio-design/studio-auth/commit/02fbf18bcaad7177ac483020fb9ad8c741984ed9)), closes [#2764](https://github.com/studio-design/studio-auth/issues/2764)
+* **sdk:** describe that introspection reflects deleting or disabling the issuing client ([ed50f16](https://github.com/studio-design/studio-auth/commit/ed50f16deda827cf4f7a9b819eb140b0c3c6a6c6)), closes [#2779](https://github.com/studio-design/studio-auth/issues/2779)
+* **sdk:** describe the userinfo 401 for a token whose organization membership is gone ([c73d43c](https://github.com/studio-design/studio-auth/commit/c73d43ca2dff19a786bb7586197fc1b2e3c5a965)), closes [#2913](https://github.com/studio-design/studio-auth/issues/2913)
+* **sdk:** forbid reusing an expired SSO enforcement result ([3802845](https://github.com/studio-design/studio-auth/commit/3802845c74a6d8f3520ab205a40abb6cd7a67801))
+
 ## [0.11.0](https://github.com/studio-design/studio-auth/compare/sdk-v0.10.0...sdk-v0.11.0) (2026-12-09)
 
 
