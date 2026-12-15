@@ -1034,7 +1034,7 @@ class Client implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets isActive
      *
-     * @param bool $isActive クライアントが有効かどうか。無効なクライアントは認可リクエストを受け付けません。
+     * @param bool $isActive クライアントが有効かどうか。無効なクライアントは認可リクエストを受け付けません。発行済みのアクセストークンは introspection で `active: false` になります。
      *
      * @return $this
      */

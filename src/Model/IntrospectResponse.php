@@ -419,7 +419,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets active
      *
-     * @param bool $active トークンが現在アクティブ（有効）かどうかを示すブール値。  `true` の場合、トークンは有効であり、追加のメタ情報が含まれます。 `false` の場合、トークンは無効です（期限切れ、署名不正、ユーザー無効化済み、 `org_id` を持つトークンでその組織にユーザーの所属が無い〔組織から外された〕、 アクセストークンでない〔リフレッシュトークン・ID トークン等〕、存在しない等）。 `/oauth/revoke` はアクセストークンを無効化しないため、`active` には反映されません。
+     * @param bool $active トークンが現在アクティブ（有効）かどうかを示すブール値。  `true` の場合、トークンは有効であり、追加のメタ情報が含まれます。 `false` の場合、トークンは無効です（期限切れ、署名不正、ユーザー無効化済み、 発行先クライアント〔`client_id`〕が削除済み・無効、 `org_id` を持つトークンでその組織にユーザーの所属が無い〔組織から外された〕かその組織が無効、 アクセストークンでない〔リフレッシュトークン・ID トークン等〕、存在しない等）。 `/oauth/revoke` はアクセストークンを無効化しないため、`active` には反映されません。
      *
      * @return $this
      */
@@ -804,7 +804,7 @@ class IntrospectResponse implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets ssoEnforced
      *
-     * @param bool|null $ssoEnforced トークンに紐づく組織が SSO ログインを強制しているかどうかを示すブール値。 アクセストークンに `org_id` クレームが含まれ、その組織が解決できた場合のみ返却されます。 値は introspection 時点の組織設定を反映します（トークン発行時点ではありません）。 `org_id` を持たないトークンや組織が解決できない場合は不在となります。
+     * @param bool|null $ssoEnforced トークンに紐づく組織が SSO ログインを強制しているかどうかを示すブール値。 アクセストークンに `org_id` クレームが含まれ、その組織が解決できた場合のみ返却されます。 値は introspection 時点の組織設定を反映します（トークン発行時点ではありません）。 `org_id` を持たないトークンや組織が解決できない場合は不在となります。 このトークンが SSO でのログインから発行されたかは表しません（それは `acr` が表します）。 問い合わせるクライアントによって値が変わることもありません。
      *
      * @return $this
      */
