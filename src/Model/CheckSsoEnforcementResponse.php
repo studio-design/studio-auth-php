@@ -317,7 +317,7 @@ class CheckSsoEnforcementResponse implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets enforced
      *
-     * @param bool $enforced SSO 強制が適用されているかどうか
+     * @param bool $enforced 判定対象のメールアドレスのドメインを検証済みのドメインとして持つ有効な組織が、SSO でのログインを強制しているかどうか。 呼び出し元のクライアントや、そのユーザーが直前に SSO でログインしたかには依りません
      *
      * @return $this
      */
@@ -344,7 +344,7 @@ class CheckSsoEnforcementResponse implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets orgId
      *
-     * @param string|null $orgId SSO 強制を適用している組織の ID。強制されていない場合は null
+     * @param string|null $orgId SSO でのログインを強制している、判定対象のメールアドレスのドメインを持つ組織の ID（呼び出し元のクライアントの組織ではない）。 強制されていない場合は null
      *
      * @return $this
      */
