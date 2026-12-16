@@ -304,12 +304,14 @@ Class | Method | HTTP request | Description
 *AdminApi* | **getOrganization** | **GET** /admin/organizations/{organization_id} | 組織詳細取得
 *AdminApi* | **getOrganizationAuthenticationPolicy** | **GET** /admin/organizations/{organization_id}/authentication-policy | 組織の認証ポリシー取得
 *AdminApi* | **getOrganizationMember** | **GET** /admin/organizations/{organization_id}/members/{member_id} | メンバー取得
+*AdminApi* | **getUserSecondFactors** | **GET** /admin/users/{user_id}/second-factors | ユーザーの第 2 要素の件数取得
 *AdminApi* | **listClients** | **GET** /admin/clients | クライアント一覧取得
 *AdminApi* | **listOrganizationInvitations** | **GET** /admin/organizations/{organization_id}/invitations | 招待一覧取得
 *AdminApi* | **listOrganizationMembers** | **GET** /admin/organizations/{organization_id}/members | 組織メンバー一覧取得
 *AdminApi* | **listOrganizations** | **GET** /admin/organizations | 組織一覧取得
 *AdminApi* | **removeOrganizationMember** | **DELETE** /admin/organizations/{organization_id}/members/{member_id} | メンバー削除
 *AdminApi* | **resetUserMfa** | **POST** /admin/users/mfa-resets | ユーザーの MFA リセット
+*AdminApi* | **resetUserMfaById** | **POST** /admin/users/{user_id}/mfa-resets | ユーザーの MFA リセット（ユーザー ID で指定）
 *AdminApi* | **revokeOrganizationInvitation** | **DELETE** /admin/organizations/{organization_id}/invitations/{invitation_id} | 招待取消
 *AdminApi* | **updateClient** | **PATCH** /admin/clients/{client_id} | クライアント更新
 *AdminApi* | **updateOrganization** | **PATCH** /admin/organizations/{organization_id} | 組織更新
@@ -364,8 +366,10 @@ Class | Method | HTTP request | Description
 - AdminPortalSessionCreateRequest
 - AdminPortalSessionCreatedResponse
 - AdminPortalSessionForbiddenProblemDetails
+- AdminUserMfaResetByIdRequest
 - AdminUserMfaResetRequest
 - AdminUserMfaResetResponse
+- AdminUserSecondFactorsResponse
 - CallbackProblemDetails
 - CheckSsoEnforcementResponse
 - Client
@@ -478,4 +482,4 @@ MIT License - [LICENSE](LICENSE) を参照してください。
 
 ---
 
-このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.11.1`）。
+このパッケージは [Studio Auth Service の OpenAPI 仕様](https://github.com/studio-design/studio-auth) から自動生成されています（SDK バージョン: `0.11.2-rc.192`）。
