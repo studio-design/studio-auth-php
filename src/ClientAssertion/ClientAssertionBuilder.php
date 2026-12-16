@@ -17,7 +17,7 @@ final class ClientAssertionBuilder
 {
     public const ASSERTION_TYPE = 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer';
 
-    /** draft-ietf-oauth-rfc7523bis §4: explicit typing for client authentication JWTs. */
+    /** RFC 10070 §4: explicit typing for client authentication JWTs. */
     public const TYP = 'client-authentication+jwt';
 
     public const ALG = 'ES256';
@@ -51,7 +51,7 @@ final class ClientAssertionBuilder
             'kid' => $key->kid,
         ];
 
-        // draft-ietf-oauth-rfc7523bis §4: aud is the issuer identifier as the sole value.
+        // RFC 10070 §4: aud is the issuer identifier as the sole value.
         $claims = [
             'iss' => $this->clientId,
             'sub' => $this->clientId,
