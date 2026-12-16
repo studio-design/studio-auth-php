@@ -457,7 +457,7 @@ class AdminOrganizationUpdateRequest implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets isSsoEnforced
      *
-     * @param bool|null $isSsoEnforced SSOログインを強制するかどうかを切り替えます。 `true` を指定すると、この組織のドメインに属するユーザーはSSO認証のみが許可されます。
+     * @param bool|null $isSsoEnforced SSOログインを強制するかどうかを切り替えます。 `true` を指定すると、この組織のドメインに属するユーザーはSSO認証のみが許可されます。 有効な SSO 接続がなくなると `false` に戻ります。 `false` を指定すると、`true` を指定するまで、SSO 接続が有効化されても `true` に戻りません。
      *
      * @return $this
      */
