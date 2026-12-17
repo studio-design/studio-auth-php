@@ -66,6 +66,7 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
         'displayName' => 'string',
         'isActive' => 'bool',
         'isSsoEnforced' => 'bool',
+        'isGuestSsoEnforced' => 'bool',
         'isAuditForwardingEnabled' => 'bool',
         'createdAt' => '\DateTime',
         'updatedAt' => '\DateTime'
@@ -82,6 +83,7 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
         'displayName' => null,
         'isActive' => null,
         'isSsoEnforced' => null,
+        'isGuestSsoEnforced' => null,
         'isAuditForwardingEnabled' => null,
         'createdAt' => 'date-time',
         'updatedAt' => 'date-time'
@@ -98,6 +100,7 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
         'displayName' => true,
         'isActive' => false,
         'isSsoEnforced' => false,
+        'isGuestSsoEnforced' => false,
         'isAuditForwardingEnabled' => false,
         'createdAt' => false,
         'updatedAt' => false
@@ -194,6 +197,7 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
         'displayName' => 'display_name',
         'isActive' => 'is_active',
         'isSsoEnforced' => 'is_sso_enforced',
+        'isGuestSsoEnforced' => 'is_guest_sso_enforced',
         'isAuditForwardingEnabled' => 'is_audit_forwarding_enabled',
         'createdAt' => 'created_at',
         'updatedAt' => 'updated_at'
@@ -210,6 +214,7 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
         'displayName' => 'setDisplayName',
         'isActive' => 'setIsActive',
         'isSsoEnforced' => 'setIsSsoEnforced',
+        'isGuestSsoEnforced' => 'setIsGuestSsoEnforced',
         'isAuditForwardingEnabled' => 'setIsAuditForwardingEnabled',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt'
@@ -226,6 +231,7 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
         'displayName' => 'getDisplayName',
         'isActive' => 'getIsActive',
         'isSsoEnforced' => 'getIsSsoEnforced',
+        'isGuestSsoEnforced' => 'getIsGuestSsoEnforced',
         'isAuditForwardingEnabled' => 'getIsAuditForwardingEnabled',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt'
@@ -293,6 +299,7 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
         $this->setIfExists('displayName', $data ?? [], null);
         $this->setIfExists('isActive', $data ?? [], true);
         $this->setIfExists('isSsoEnforced', $data ?? [], false);
+        $this->setIfExists('isGuestSsoEnforced', $data ?? [], null);
         $this->setIfExists('isAuditForwardingEnabled', $data ?? [], null);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
@@ -355,6 +362,9 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
         }
         if ($this->container['isSsoEnforced'] === null) {
             $invalidProperties[] = "'isSsoEnforced' can't be null";
+        }
+        if ($this->container['isGuestSsoEnforced'] === null) {
+            $invalidProperties[] = "'isGuestSsoEnforced' can't be null";
         }
         if ($this->container['isAuditForwardingEnabled'] === null) {
             $invalidProperties[] = "'isAuditForwardingEnabled' can't be null";
@@ -532,6 +542,33 @@ class Organization implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable isSsoEnforced cannot be null');
         }
         $this->container['isSsoEnforced'] = $isSsoEnforced;
+
+        return $this;
+    }
+
+    /**
+     * Gets isGuestSsoEnforced
+     *
+     * @return bool
+     */
+    public function getIsGuestSsoEnforced(): bool
+    {
+        return $this->container['isGuestSsoEnforced'];
+    }
+
+    /**
+     * Sets isGuestSsoEnforced
+     *
+     * @param bool $isGuestSsoEnforced ゲスト（メールのドメインが組織の verified ドメインに無いメンバー）にも SSO ログインを強制するかどうか。 `is_sso_enforced` が `false` の組織では常に `false` です。
+     *
+     * @return $this
+     */
+    public function setIsGuestSsoEnforced(bool $isGuestSsoEnforced): static
+    {
+        if (is_null($isGuestSsoEnforced)) {
+            throw new InvalidArgumentException('non-nullable isGuestSsoEnforced cannot be null');
+        }
+        $this->container['isGuestSsoEnforced'] = $isGuestSsoEnforced;
 
         return $this;
     }
