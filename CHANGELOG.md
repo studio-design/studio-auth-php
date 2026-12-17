@@ -1,5 +1,28 @@
 # studio-design/studio-auth-php
 
+## [0.12.0](https://github.com/studio-design/studio-auth/compare/sdk-v0.11.1...sdk-v0.12.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **sdk:** Organization (and MyOrganization, which includes it) gains the required member is_guest_sso_enforced. Typed fixtures and mocks that build these objects must supply it. The 422 of PATCH /admin/organizations/{organization_id} is now a plain ProblemDetails: branch on type, and read organization_name only for organization-name-already-exists.
+* **sdk:** In the TS SDK, operations take path parameters, the request body and query parameters as arguments followed by an options object (`issueTokens(body, { baseUrl, auth })`), and resolve to `{ data, status, headers }` for every HTTP status; branch on `status`. The `client` export, `client.setConfig()`, `throwOnError` and the `CreateClientConfig` type are removed: pass `baseUrl` and `auth` in the options of each call. A call without `baseUrl` rejects with a TypeError, and a network failure or a malformed JSON body rejects instead of resolving. `getOpenIdConfiguration` is renamed to `getOpenIDConfiguration`, enum keys are the enum values (`AdminPortalIntent.audit_log`), per-operation types are `<operation>Response` / `<operation>Response<status>`, and an empty body is `undefined`. The PHP SDK is unchanged.
+
+### Features
+
+* **sdk:** add is_guest_sso_enforced to the Organization schema and the admin update ([a805c2c](https://github.com/studio-design/studio-auth/commit/a805c2ce44786d6bf05e695b4e62b72fd0a2b76f))
+* **sdk:** declare 503 on the admin and organization APIs for a signing key outage ([bc96d19](https://github.com/studio-design/studio-auth/commit/bc96d1993fd915b93986c44193b1a0aa75416c02))
+* **sdk:** declare 503 on the user MFA reset by ID and second factor count APIs ([229c8b2](https://github.com/studio-design/studio-auth/commit/229c8b2913400d00480e97feb64925f7bc8ec379))
+* **sdk:** describe reading how many second factors a user has enrolled ([d02ab07](https://github.com/studio-design/studio-auth/commit/d02ab0710fbf8e039c91567a8ad2391092c02f85))
+* **sdk:** describe resetting a user's MFA by user ID ([59071c3](https://github.com/studio-design/studio-auth/commit/59071c37169600efc079d666ab00f2ea282f7b9b))
+* **sdk:** generate the Node SDK with orval ([dc33010](https://github.com/studio-design/studio-auth/commit/dc330103cb5333dd65827e996c1c722fb56b102b))
+* ユーザーの第 2 要素の件数を読む管理 API を足す ([1d0872d](https://github.com/studio-design/studio-auth/commit/1d0872d37fa6400659b50b80d27a79fee864a6d8))
+
+
+### Bug Fixes
+
+* 署名鍵ストアの障害時に管理・組織 API が 401 ではなく 503 を返す ([77bbf4a](https://github.com/studio-design/studio-auth/commit/77bbf4a8485e475fdbc53d280f20bc054bb34afe))
+
 ## [0.11.1](https://github.com/studio-design/studio-auth/compare/sdk-v0.11.0...sdk-v0.11.1) (2026-12-15)
 
 
